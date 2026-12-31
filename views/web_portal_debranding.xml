@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Replace or hide "Powered by Odoo" promotional message globally (Website, Portal, Widgets) -->
+    <template id="debrand_brand_promotion_message" inherit_id="web.brand_promotion_message" priority="999" name="Debrand Brand Promotion Message">
+        <xpath expr="//t[@t-set='odoo_logo']" position="replace"/>
+        <xpath expr="//t[@t-set='final_message']" position="replace"/>
+        <xpath expr="//t[@t-out]" position="replace">
+            <t t-set="db_cfg" t-value="env['ir.config_parameter'].sudo().get_debrand_config()"/>
+            <t t-if="db_cfg['powered_by_mode'] == 'replace'">
+                Powered by
+                <a target="_blank"
+                   rel="noopener noreferrer"
+                   t-att-href="db_cfg['brand_url']"
+                   class="fw-semibold text-decoration-none ms-1">
+                    <t t-out="db_cfg['brand_name']"/>
+                </a>
+            </t>
+        </xpath>
+    </template>
+
+    <!-- Hide empty .o_brand_promotion container when mode == 'hide' -->
+    <template id="debrand_brand_promotion" inherit_id="web.brand_promotion" priority="99" name="Debrand Brand Promotion Wrapper">
+        <xpath expr="//div[hasclass('o_brand_promotion')]" position="attributes">
+            <attribute name="t-if">env['ir.config_parameter'].sudo().get_debrand_config()['powered_by_mode'] == 'replace'</attribute>
+        </xpath>
+    </template>
+
+    <!-- Parity with legacy portal_debranding: hide empty sidebar brand wrapper when mode == 'hide' -->
+    <template id="debrand_portal_record_sidebar" inherit_id="portal.portal_record_sidebar" priority="99" name="Debrand Portal Record Sidebar">
+        <xpath expr="//div[hasclass('d-none')]" position="attributes">
+            <attribute name="t-if">env['ir.config_parameter'].sudo().get_debrand_config()['powered_by_mode'] == 'replace'</attribute>
+        </xpath>
+    </template>
+
+    <!-- Replace or hide "Powered by Odoo" link in standard web.login_layout footer (runs before theme overrides) -->
+    <template id="debrand_login_layout" inherit_id="web.login_layout" priority="10" name="Debrand Login Footer">
+        <xpath expr="//a[contains(@href, 'odoo.com') and contains(@href, 'utm_medium=auth')]" position="replace">
+            <t t-set="login_db_cfg" t-value="env['ir.config_parameter'].sudo().get_debrand_config()"/>
+            <a t-if="login_db_cfg['powered_by_mode'] == 'replace'"
+               t-att-href="login_db_cfg['brand_url']"
+               target="_blank"
+               rel="noopener noreferrer">
+                Powered by <span><t t-out="login_db_cfg['brand_name']"/></span>
+            </a>
+        </xpath>
+    </template>
+</odoo>

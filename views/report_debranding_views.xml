@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Replace "Odoo Report" fallback title in PDF/HTML QWeb reports with "<Company Name> Report" -->
+    <template id="debrand_report_layout_title" inherit_id="web.report_layout" priority="99" name="Debrand Report Layout Title">
+        <xpath expr="//head/title" position="replace">
+            <t t-set="rpt_company_name" t-value="(res_company.name if res_company else env.company.name) or 'Document'"/>
+            <title><t t-esc="title or (rpt_company_name + ' Report')"/></title>
+        </xpath>
+    </template>
+
+    <template id="debrand_report_preview_layout_title" inherit_id="web.report_preview_layout" priority="99" name="Debrand Report Preview Layout Title">
+        <xpath expr="//head/title" position="replace">
+            <t t-set="rpt_company_name" t-value="(res_company.name if res_company else env.company.name) or 'Document'"/>
+            <title><t t-esc="title or (rpt_company_name + ' Report')"/></title>
+        </xpath>
+    </template>
+</odoo>

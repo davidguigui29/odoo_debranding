@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- POS UI Browser Tab Title ("<Company Name> POS") & debrand config injection -->
+    <template id="debrand_pos_index" inherit_id="point_of_sale.index" priority="99" name="Debrand POS Index">
+        <xpath expr="//head/title" position="replace">
+            <t t-set="pos_db_cfg" t-value="env['ir.config_parameter'].sudo().get_debrand_config()"/>
+            <title>
+                <t t-if="pos_db_cfg['debrand_pos']" t-out="(env.company.name or pos_db_cfg['brand_name']) + ' POS'"/>
+                <t t-else="">Odoo POS</t>
+            </title>
+            <script type="text/javascript">
+                window.__ODOO_DEBRAND__ = <t t-out="json.dumps(pos_db_cfg)"/>;
+            </script>
+        </xpath>
+    </template>
+
+    <!-- POS Customer Display Browser Tab Title & debrand config injection -->
+    <template id="debrand_pos_customer_display_index" inherit_id="point_of_sale.customer_display_index" priority="99" name="Debrand POS Customer Display Index">
+        <xpath expr="//head/title" position="replace">
+            <t t-set="cd_db_cfg" t-value="env['ir.config_parameter'].sudo().get_debrand_config()"/>
+            <title>
+                <t t-if="cd_db_cfg['debrand_pos']" t-out="(env.company.name or cd_db_cfg['brand_name']) + ' — Customer Display'"/>
+                <t t-else="" t-esc="debug"/>
+            </title>
+            <script type="text/javascript">
+                window.__ODOO_DEBRAND__ = <t t-out="json.dumps(cd_db_cfg)"/>;
+            </script>
+        </xpath>
+    </template>
+</odoo>

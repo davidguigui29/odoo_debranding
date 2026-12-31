@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="odoo_debranding.OrderReceipt" t-inherit="point_of_sale.OrderReceipt" t-inherit-mode="extension">
+        <xpath expr="//div[contains(@class, 'pos-receipt-order-data') and contains(@class, 'text-center')]" position="replace">
+            <div t-if="showDebrandPoweredBy" class="pos-receipt-order-data text-center pt-3">
+                <span t-if="debrandConfig.debrand_pos">Powered by <b t-out="debrandBrandName"/></span>
+                <span t-else="">Powered by <b> Odoo </b></span>
+            </div>
+        </xpath>
+    </t>
+</templates>

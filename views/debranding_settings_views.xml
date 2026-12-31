@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_config_settings_inherit_odoo_debranding" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.odoo.debranding</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='general_settings']" position="inside">
+                <block title="Debranding &amp; White-Label" name="odoo_debranding_settings">
+                    <setting id="debrand_name_setting" string="Brand Name" help="Shown in 'Powered by &lt;Brand Name&gt;' across POS receipts, Customer Display, Portal, Website, and Emails.">
+                        <field name="debrand_name" placeholder="Guidasworld"/>
+                    </setting>
+                    <setting id="debrand_url_setting" string="Brand Website URL" help="Target URL for clickable 'Powered by' links.">
+                        <field name="debrand_url" placeholder="https://guidasworld.com"/>
+                    </setting>
+                    <setting id="debrand_powered_by_mode_setting" string="Powered-By Mode" help="Choose whether to replace 'Powered by Odoo' with your brand name or hide it completely.">
+                        <field name="debrand_powered_by_mode" widget="radio"/>
+                    </setting>
+                    <setting id="debrand_pos_setting" string="Debrand Point of Sale" help="Replaces 'Powered by Odoo' on POS receipts &amp; Customer Display and sets POS browser tab title to '&lt;Company Name&gt; POS'.">
+                        <field name="debrand_pos"/>
+                    </setting>
+                    <setting id="debrand_mail_setting" string="Debrand Outgoing Emails" help="Replaces or removes 'Powered by Odoo' and odoo.com links in outgoing email templates.">
+                        <field name="debrand_mail"/>
+                    </setting>
+                    <setting id="debrand_bot_setting" string="Debrand System Bot" help="Renames OdooBot to &lt;Company Initials&gt;Bot, replaces odoobot@example.com, and debrands bot replies &amp; emails.">
+                        <field name="debrand_bot"/>
+                        <div class="content-group mt16" invisible="not debrand_bot">
+                            <div class="row mt8">
+                                <label for="debrand_bot_initials" class="col-lg-4 o_light_label"/>
+                                <field name="debrand_bot_initials" placeholder="Auto (e.g. GW)"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="debrand_bot_name_preview" class="col-lg-4 o_light_label"/>
+                                <field name="debrand_bot_name_preview" readonly="1" class="fw-bold"/>
+                            </div>
+                            <div class="row mt8">
+                                <label for="debrand_bot_sync_avatar" class="col-lg-4 o_light_label"/>
+                                <field name="debrand_bot_sync_avatar"/>
+                            </div>
+                            <div class="mt12">
+                                <button name="action_sync_debrand_bot" type="object" string="Sync System Bot Now" class="btn-secondary"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="debrand_disable_odoo_online_setting" string="Disable Odoo Online Bindings" help="Suppresses Community warranty pings and removes Odoo Documentation/Support/Account links from the user menu.">
+                        <field name="debrand_disable_odoo_online"/>
+                    </setting>
+                    <setting id="debrand_remove_enterprise_setting" string="Remove Odoo Enterprise Upsells" help="Enabled by default. Hides 'to_buy' Enterprise apps, payment providers, and Enterprise upgrade settings.">
+                        <field name="debrand_remove_enterprise"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>
